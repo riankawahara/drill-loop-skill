@@ -35,9 +35,10 @@ Then the next question, straight away. No praise padding, no recap of what you j
 - **Ask one question per message**, and wait. A batch of questions turns a drill into a worksheet.
 - **Make every rep a fresh variant.** Same pattern, new domain, new names and values, so they can't answer from memory of the last question. Aim variants at their known slips.
 - **Grade the concept, but count real slips.** Rough or dictated answers are fine. Syntax that would break in the real tool (a missing `()`, a comma instead of a colon, curly quotes) counts, because that's what fails under pressure.
-- **Use a light verdict** before the correction: ✅ correct, ❌ with one fix, or "almost". Keep the energy up.
+- **Use a light verdict** before the correction: ✅ correct, ❌ with one fix, or "almost". A correct answer gets the ✅ plus at most one line (what made it right, or a sharper way to say it), then the next question. Save the four-part shape for misses.
 - **Track slips out loud.** When the same slip appears twice, name it as a habit and give it a rule.
 - **Watch energy.** Long sessions degrade. Suggest a stopping point when answers get sloppy, and stop while they're still sharp. Ending on a correct answer matters.
+- **When they stop early,** respect it: no more questions. Skip the sundae set (or offer a 3-question version in one line, and drop it if they don't take it), and still give the misses as rules plus the pattern sheet, marking patterns they never attempted as "not yet drilled". The sheet is what makes a short session count.
 - **If they ask a side question mid-drill,** answer it briefly in the same shape, then return to the rep.
 
 ## Adapting by subject
