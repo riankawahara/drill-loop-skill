@@ -30,7 +30,7 @@ The skill is the `drill-loop/` folder. Copy that folder to where your tool looks
 For example:
 
 ```sh
-git clone https://github.com/<you>/drill-loop-skill.git
+git clone https://github.com/riankawahara/drill-loop-skill.git
 mkdir -p ~/.claude/skills && cp -R drill-loop-skill/drill-loop ~/.claude/skills/
 ```
 
