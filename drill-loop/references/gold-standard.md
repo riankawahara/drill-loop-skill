@@ -1,17 +1,20 @@
 # Gold standard
 
-A full drill session that the learner rated **Love it** on every exchange: 31 in a row. Use it as the reference for pacing, length and tone. Each exchange is shown as the coach's question, the learner's answer, then the coach's feedback, which ends with the next question.
+Every exchange the learner rated **Love it**: 40 reps across two sessions (HTTP requests and status codes; data modelling). This is the reference for what a good rep looks like. Match its pacing, length and tone.
 
-What makes it work:
+What they have in common:
 
-- **One small thing per message.** After the learner said a three-format question was too much, the coach split it: raw requests one at a time (R1–R4), then Python (P1–P3), then status codes, then mixed reps across formats.
-- **A verdict first** (✅ or ❌), then only the fix, then a named rule, then the next rep straight away.
-- **Status codes as a rapid loop:** one scenario per message, one-line verdicts, a memory hook on a miss.
-- **Combined reps come last.** Mixing formats (raw, Python, Postman) only started once each one was clean on its own.
+- **A verdict first.** 32 of the 40 open with ✅ or ❌, so the learner knows where they stand at once.
+- **Short.** About 85 words is typical. Replies rated lower ran two to three times longer.
+- **Only the fix, then a named rule, then the next rep.** No lecture between reps.
+- **One small thing per question.** Combined questions (every format at once, the whole flow) came only after each part was clean on its own.
+- **Patterns are taught through reps.** A pattern gets named in one line inside a rep, not laid out as a list.
 
-Learner answers are verbatim, including typos and casual phrasing.
+Not shown here, on purpose: planning messages, explanations of the method, progress check-ins and encouragement. Those are fine between reps, but they aren't reps. Learner answers are verbatim, including typos and casual phrasing.
 
-## Exchange 003
+# Session: HTTP requests and status codes
+
+## http-003
 
 **Question**
 
@@ -55,7 +58,7 @@ Get shelter **17**'s details. API: `https://api.shelters.example.jp`, path `/v1/
 
 Write the raw request.
 
-## Exchange 004
+## http-004
 
 **Question**
 
@@ -79,7 +82,7 @@ Authorization: Bearer tok_abc123
 **R2 (raw):**
 Update shelter **17**'s capacity to **240**. Only that field changes. Same API, same auth. The docs list `reason` as a query parameter; set it to `recount`.
 
-## Exchange 005
+## http-005
 
 **Question**
 
@@ -118,7 +121,7 @@ Content-Type: application/json
 **R3 (raw):**
 Remove check-in **ck_902** (entered by mistake). Check-ins have their own path once created: `/v1/checkins/{id}`. Same API, same auth.
 
-## Exchange 006
+## http-006
 
 **Question**
 
@@ -143,7 +146,7 @@ Authorization: Bearer tok_abc123
 **R4 (raw, the full one):**
 Create a supply request for shelter **17**: item `water_2l`, quantity `500`. Created at `/v1/shelters/{shelterId}/supply-requests`. The docs list `urgent` as a query parameter; set it to `true`. Same API, same auth.
 
-## Exchange 007
+## http-007
 
 **Question**
 
@@ -182,7 +185,7 @@ requests.METHOD(
 
 **P1 (Python):** Get shelter **17**'s details. API `https://api.shelters.example.jp`, path `/v1/shelters/17`, auth `Bearer tok_abc123`.
 
-## Exchange 008
+## http-008
 
 **Question**
 
@@ -220,7 +223,7 @@ Both s's are plural: **requests**, **headers**. Python would raise `NameError` o
 
 **P2 (Python):** Make the same capacity update as R2: shelter **17**, capacity **240** (only that field), query `reason=recount`.
 
-## Exchange 009
+## http-009
 
 **Question**
 
@@ -247,7 +250,7 @@ requests.patch(
 
 **P3 (Python):** **List** shelter 17's check-ins, only `status=active`, page **2**, **50** per page (`page`, `per_page`). Path `/v1/shelters/17/checkins`. Same auth.
 
-## Exchange 010
+## http-010
 
 **Question**
 
@@ -282,7 +285,7 @@ Everything else is right: GET, every filter in `params`, no body. Ints in `param
 
 **S1.** GET `/v1/shelters/17`, shelter exists, data returned.
 
-## Exchange 011
+## http-011
 
 **Question**
 
@@ -302,7 +305,7 @@ Everything else is right: GET, every filter in `params`, no body. Ints in `param
 
 **S2.** POST a new supply request; it's created.
 
-## Exchange 012
+## http-012
 
 **Question**
 
@@ -324,7 +327,7 @@ Hook: **POST that creates → 201.** (I'll come back to this one.)
 
 **S3.** You forgot the `Authorization` header entirely.
 
-## Exchange 013
+## http-013
 
 **Question**
 
@@ -355,7 +358,7 @@ That's why it matters in an interview: **the status class decides your retry log
 
 **S3.** You forgot the `Authorization` header entirely.
 
-## Exchange 014
+## http-014
 
 **Question**
 
@@ -383,7 +386,7 @@ Now use it:
 
 **S3.** You forgot the `Authorization` header entirely.
 
-## Exchange 015
+## http-015
 
 **Question**
 
@@ -409,7 +412,7 @@ The test: **is the problem *who* you are, or *what* you sent?**
 
 **S4.** Your token is valid, but it belongs to a **read-only** volunteer account and you tried to create a supply request.
 
-## Exchange 016
+## http-016
 
 **Question**
 
@@ -429,7 +432,7 @@ The test: **is the problem *who* you are, or *what* you sent?**
 
 **S5.** GET `/v1/shelters/9999`; no such shelter.
 
-## Exchange 017
+## http-017
 
 **Question**
 
@@ -449,7 +452,7 @@ The test: **is the problem *who* you are, or *what* you sent?**
 
 **S6.** POST a check-in, but the body has no `evacuee_id` (a required field).
 
-## Exchange 018
+## http-018
 
 **Question**
 
@@ -469,7 +472,7 @@ The test: **is the problem *who* you are, or *what* you sent?**
 
 **S7.** Evacuee 5521 is **already checked in** to shelter 17, and you POST the same check-in again.
 
-## Exchange 019
+## http-019
 
 **Question**
 
@@ -489,7 +492,7 @@ The test: **is the problem *who* you are, or *what* you sent?**
 
 **S8.** You try to check someone in to shelter 17, but the shelter's status is **closed**.
 
-## Exchange 020
+## http-020
 
 **Question**
 
@@ -509,7 +512,7 @@ The test: **is the problem *who* you are, or *what* you sent?**
 
 **S9.** GET `/v1/shelters?page=abc`.
 
-## Exchange 021
+## http-021
 
 **Question**
 
@@ -529,7 +532,7 @@ The test: **is the problem *who* you are, or *what* you sent?**
 
 **S10.** You've sent 300 requests in a minute and the API says slow down.
 
-## Exchange 022
+## http-022
 
 **Question**
 
@@ -556,7 +559,7 @@ Hook: **429 = "4 too 9 many", slow down.**
 
 **S11.** The shelter API's database crashes while handling your request.
 
-## Exchange 023
+## http-023
 
 **Question**
 
@@ -576,7 +579,7 @@ Hook: **429 = "4 too 9 many", slow down.**
 
 **S12.** You POST a check-in and the request **times out**, with no response at all. What's the status code, and what do you do?
 
-## Exchange 024
+## http-024
 
 **Question**
 
@@ -608,7 +611,7 @@ Either way you end up with exactly one check-in, so you don't have to work out w
 
 **C1.** POST a new evacuee record; it's created.
 
-## Exchange 025
+## http-025
 
 **Question**
 
@@ -628,7 +631,7 @@ Either way you end up with exactly one check-in, so you don't have to work out w
 
 **C2.** Your bearer token **expired** an hour ago and you call GET `/v1/shelters/17`.
 
-## Exchange 026
+## http-026
 
 **Question**
 
@@ -655,7 +658,7 @@ Test: **would a fresh token fix it?** Yes → 401. No → 403.
 
 **C3.** Your sync script hits the API too fast and gets told to slow down.
 
-## Exchange 027
+## http-027
 
 **Question**
 
@@ -675,7 +678,7 @@ Test: **would a fresh token fix it?** Yes → 401. No → 403.
 
 **C4.** You call with `Authorization: Bearer tok_WRONG` (a typo in the token).
 
-## Exchange 028
+## http-028
 
 **Question**
 
@@ -701,7 +704,7 @@ Test: **would a fresh token fix it?** Yes → 401. No → 403.
 
 **Next is Drill 2, end-to-end with hospitalbedtracker:** curl a request → watch the SQLite row change → see the status code. Ready, or do you want a quick break first?
 
-## Exchange 029
+## http-029
 
 **Question**
 
@@ -728,7 +731,7 @@ A city runs a garbage-collection API at `https://api.waste.city.example.jp`. Aut
 
 Report a **missed pickup** at address ID **4410**. Missed pickups are created at `/v2/addresses/{addressId}/missed-pickups`. Send `bin_type` = `burnable` and `date` = `2026-11-20`.
 
-## Exchange 030
+## http-030
 
 **Question**
 
@@ -764,7 +767,7 @@ A national library API at `https://api.library.example.go.jp`. Auth: `Authorizat
 
 **Search** books: query param `q` = `earthquake`, `lang` = `ja`, `limit` = `20`. Path `/v1/books`.
 
-## Exchange 031
+## http-031
 
 **Question**
 
@@ -804,7 +807,7 @@ A hospital-transfer API at `https://api.transfers.health.example.jp`. Auth: `Aut
 
 Transfer **TR-3307** already exists. **Replace** it entirely with: `from_hospital` = `H-12`, `to_hospital` = `H-40`, `priority` = `high`. Path `/v1/transfers/{transferId}`.
 
-## Exchange 032
+## http-032
 
 **Question**
 
@@ -844,7 +847,7 @@ Your mental model isn't tilted. Methods, paths, params vs body and auth placemen
 
 **M4 (Python):** Waste API again (`https://api.waste.city.example.jp`, `X-Api-Key: key_778`). Cancel missed-pickup report **mp_221**. Path `/v2/missed-pickups/{id}`.
 
-## Exchange 033
+## http-033
 
 **Question**
 
@@ -874,3 +877,334 @@ requests.METHOD(url, params={...}, headers={...}, json={...})
 **Plural library, plural headers, `=` between arguments, `:` inside the braces.**
 
 Go take your walk. When you're back: **Drill 2, end-to-end with hospitalbedtracker** (curl → SQLite row → status code). We'll open with one quick Python warm-up to check that `requests` and `=` have stuck.
+
+# Session: Schema patterns
+
+## schema-006
+
+**Question**
+
+> > A city lends **equipment** (generators, tents) to **neighbourhood associations**. Each item is lent out, returned later, then lent again to someone else. We need to know who has each item now, and the full history.
+>
+> Tables and arrows.
+
+**Answer**
+
+```
+equipments -< items -< lends >- nbhd_assc
+```
+
+**Feedback**
+
+✅ **Correct, and better than the minimum.** Splitting `equipment` (the type: "generator, 5kW") from `items` (the physical unit: "generator #G-014") is a strong modelling move. Many people miss it.
+
+```
+equipment_types -< items -< loans >- associations
+                            (item_id, association_id, lent_at, returned_at)
+```
+
+Naming nit: `loans` reads more naturally than `lends`.
+
+**Quick L2 add-on, out loud: how do you answer "who has item G-014 *now*", and what rule stops it being lent to two associations at once?**
+
+(Hint: it's the same pattern as the hospital `stays` table.)
+
+## schema-007
+
+**Question**
+
+> **Quick L2 add-on, out loud: how do you answer "who has item G-014 *now*", and what rule stops it being lent to two associations at once?**
+>
+> (Hint: it's the same pattern as the hospital `stays` table.)
+
+**Answer**
+
+```
+loans entry exist for that item with null returned_at, so check that association_id
+
+similarly we check for that item in loans with a null returned_at then we dont lendout
+```
+
+**Feedback**
+
+✅ **"Who has it now?"** is exactly right: the loan row with `returned_at IS NULL` → its `association_id`.
+
+**The rule is half right.** "Check, then lend" works, but it's a **race**: two staff click "lend" on G-014 at the same moment, both checks see no open loan, and both inserts go through.
+
+**Make the database enforce it**, with the same trick as hospital `stays`:
+```sql
+CREATE UNIQUE INDEX one_open_loan_per_item
+ON loans(item_id) WHERE returned_at IS NULL;
+```
+The second insert then fails → the API returns **409**.
+
+Say this in decomp: **"The app checks for a friendly error, and the DB enforces it so a race can't break it."** That's the one-level-deeper answer.
+
+**Pattern unlocked: "something over time with only one active" = a history table + `ended_at IS NULL` + a partial unique index.** You'll see it everywhere: stays, loans, shelter check-ins, shift assignments.
+
+---
+
+**L1 · Rep 4 (a state machine):**
+> Residents submit **permit applications** (e.g. for a street festival). Each one goes submitted → under review → approved or rejected. Rejected ones can be resubmitted. Several **officials** may review one application, and we need to know who did what, and when.
+
+Tables and arrows, plus **the states as a flow.**
+
+## schema-008
+
+**Question**
+
+> **L1 · Rep 4 (a state machine):**
+> > Residents submit **permit applications** (e.g. for a street festival). Each one goes submitted → under review → approved or rejected. Rejected ones can be resubmitted. Several **officials** may review one application, and we need to know who did what, and when.
+>
+> Tables and arrows, plus **the states as a flow.**
+
+**Answer**
+
+```
+residents -< permit_applications >- officials 
+                    |
+                    ^
+            approval_processes
+```
+
+**Feedback**
+
+**Right instinct, but the shape is off.** You saw that a separate table is needed for the review history; that's the key insight. Fixes:
+
+**1. Officials don't connect to the application directly.** `>- officials` means each application belongs to one official, but *several* officials review it. They connect **through the history table**, like the join table from Rep 2.
+
+**2. Name it for what one row is.** One row = one action: "Official Tanaka moved #88 from under_review to approved at 14:02". That's a **review event**, not a "process".
+
+```
+residents -< applications -< review_events >- officials
+             (status)        (application_id, official_id,
+                              from_status, to_status, comment, at)
+```
+
+**3. The states weren't drawn** (the main part of this rep):
+```
+submitted → under_review → approved
+                         ↘ rejected → submitted   (resubmit)
+```
+
+**The state machine pattern:**
+- `applications.status` = **where it is now** (fast to query)
+- `review_events` = **how it got there** (audit trail, who and when). In government work this is a must, since approval chains and audits need it.
+- **Allowed moves are enforced in the app:** e.g. `approved → submitted` is invalid → **409** (wrong state).
+
+---
+
+**Quick check, one line:** an official tries to approve an application that's still `submitted` (no one put it under review). What happens, and which status code?
+
+## schema-009
+
+**Question**
+
+> **Quick check, one line:** an official tries to approve an application that's still `submitted` (no one put it under review). What happens, and which status code?
+
+**Answer**
+
+```
+409
+```
+
+**Feedback**
+
+✅ **409.** It's a wrong-state transition: the request is well formed and the application exists, but `submitted → approved` isn't an allowed move.
+
+**Your patterns so far:**
+| Pattern | Shape | Rep |
+|---|---|---|
+| 1–many | `centres -< rooms` | 1 |
+| many–many | join table; pairing facts on the join row | 2 |
+| over time, one active | history + `ended_at IS NULL` + partial unique index | 3 |
+| state machine | `status` column + events table + allowed moves → 409 | 4 |
+
+---
+
+**L1 · Rep 5 (a messy real-world twist):**
+> Shelters during a disaster. **Evacuees** check in and out of **shelters**, and may move between shelters. Families arrive together. Some check-ins are done **on paper while offline** and typed in later, so the same person can end up entered twice (once in kanji, once in kana).
+
+Tables and arrows, plus **how you'd deal with the duplicates.**
+
+## schema-022
+
+**Question**
+
+> **Last step: all seven patterns from memory.** One line each: the name plus its shape.
+
+**Answer**
+
+```
+bruh my bad 
+
+so is it this 
+
+
+
+type -< agencies -< shelters -< stays >- evacuees 
+            |                                |        
+            ^                                ^
+          staff ---------------------< medical_notes          
+                                            |
+                                            ^
+                                          views
+```
+
+**Feedback**
+
+**Almost there ✅.** `agencies -< staff`, `staff -< medical_notes >- evacuees` and type-as-a-lookup are all right now. (`type` can also just be a column on `agencies`. Either is fine.)
+
+**One fix, to `views`:**
+- You hung it under `medical_notes`, so it only logs note reads. The requirement says **every time someone views an evacuee's record**, basic info included.
+- It also still doesn't say **who** looked.
+
+```
+type -< agencies -< shelters -< stays >- evacuees
+            |                               |
+            -< staff ------------< medical_notes
+                 |                          |
+                 -------------< views >------
+                     (staff_id, evacuee_id, what, viewed_at)
+```
+
+**Test for any audit table: can it answer *who* did *what* to *whom*, and *when*?** That's 4 columns: staff, action, evacuee, time.
+
+Now the seven patterns from memory, one line each.
+
+## schema-023
+
+**Question**
+
+> **Test for any audit table: can it answer *who* did *what* to *whom*, and *when*?** That's 4 columns: staff, action, evacuee, time.
+>
+> Now the seven patterns from memory, one line each.
+
+**Answer**
+
+```
+hmm not coming to me
+```
+
+**Feedback**
+
+That's normal. You learned 3 of them in the last 40 minutes. Here are **cues** instead of answers. Fill in the name and shape for each:
+
+1. centres → rooms: ___
+2. drills ↔ agencies, with `role`: ___
+3. items lent out and returned: ___
+4. permit: submitted → review → approved: ___
+5. 田中太郎 vs タナカタロウ: ___
+6. prefecture → city → ward: ___
+7. fire can't see medical notes: ___
+
+The chain from last night covers 1–4: **owns → pairs → over time → moves through states.** Today added: **duplicates → hierarchy → access.**
+
+## schema-024
+
+**Question**
+
+> 1. centres → rooms: ___
+> 2. drills ↔ agencies, with `role`: ___
+> 3. items lent out and returned: ___
+> 4. permit: submitted → review → approved: ___
+> 5. 田中太郎 vs タナカタロウ: ___
+> 6. prefecture → city → ward: ___
+> 7. fire can't see medical notes: ___
+>
+> The chain from last night covers 1–4: **owns → pairs → over time → moves through states.** Today added: **duplicates → hierarchy → access.**
+
+**Answer**
+
+```
+one to many. have fk
+the join for many to many 
+maybe was the null for returned time.
+the process fk, and constraints on it
+```
+
+**Feedback**
+
+**4 of 7 solid, and the other 3 had the right idea.** Tightening each:
+
+1. ✅ **1–many:** a foreign key on the many side.
+2. ✅ **Many–many:** a join table. Add: *pairing facts (like role) go on the join row.*
+3. 🟡 **Over time:** you remembered the null ✅. The full shape: **history table + `returned_at IS NULL` = active + partial unique index** (so two can't be active at once → 409).
+4. 🟡 **State machine:** **`status` column** (where it is now) **+ events table** (who moved it, from → to, when). A bad move → **409**.
+5. 🔴 **Duplicates:** kana and kanji (not English) is only the *trigger*. The pattern is **keep both records → link with `merged_into_id` → match on DOB/phone → a human confirms → record the `source`.**
+6. ✅ **Hierarchy:** a table per level (lazy) *or* one table with `parent_id` pointing to itself (flexible).
+7. 🟡 **Access:** you have the guard idea ✅. Add: **every row traces to an owning agency, staff inherit access from their agency, the role gates the sensitive tables (→ 403), and an append-only log records who viewed what.**
+
+---
+
+**Circling back, one line each:**
+
+**5.** The same evacuee was entered twice. What do you do with the two records?
+
+## schema-025
+
+**Question**
+
+> **Circling back, one line each:**
+>
+> **5.** The same evacuee was entered twice. What do you do with the two records?
+
+**Answer**
+
+```
+two entries 
+merge on 
+dob, phone number for example,
+have reference to one that got merged into other one
+on survivng one so merged_into_id of the one that got merged
+
+soft delete the other one maybe or archive essentially
+```
+
+**Feedback**
+
+✅ **Right**, and "archive it, don't delete it" is a good addition.
+
+One thing to make precise: **`merged_into_id` goes on the *losing* record and points to the survivor.**
+```
+evacuee 88 (タナカタロウ, paper)  merged_into_id = 42
+evacuee 42 (田中太郎, app)        merged_into_id = NULL   ← survivor
+```
+Any query that finds 88 follows the pointer to 42. Old registrations that point at 88 still work. Nothing is lost, and the merge can be undone.
+
+The one piece you missed: **a human confirms the merge**, because DOB + phone only *suggests* a match. In gov, a wrong auto-merge combines two people's personal data.
+
+**4.** A permit application moves through states. What two things do you store?
+
+## schema-026
+
+**Question**
+
+> The one piece you missed: **a human confirms the merge**, because DOB + phone only *suggests* a match. In gov, a wrong auto-merge combines two people's personal data.
+>
+> **4.** A permit application moves through states. What two things do you store?
+
+**Answer**
+
+```
+i guess so do we ever from 42 want to know 88 tho, or not rly for this case. 
+like for the crm did we store a reference of the other one that got merged. sorta felt like we did on the crm
+```
+
+**Feedback**
+
+Good question. **Yes, sometimes you do need 42 → 88:** to show "also registered as タナカタロウ", or to undo a bad merge.
+
+**You get it for free, with no extra column:**
+```sql
+SELECT * FROM evacuees WHERE merged_into_id = 42;   -- → 88
+```
+One pointer works in both directions. 88 → 42 follows the column, and 42 → 88 is the query above.
+
+**Your memory is right.** The CRM stores it on the survivor too, as a list of merged IDs (`merged_object_ids`). That's the other design:
+- **Pointer on the loser** (ours): one source of truth; you query to find the merged records.
+- **List on the survivor** (the CRM): fast to read, but it's a copy that must stay in sync.
+
+Comparing the two out loud with a real system you've used ("The CRM I used does it the other way, here's the trade-off") is a strong decomp move. **Use that story in the real round.**
+
+**4.** A permit application moves through states. What two things do you store?
