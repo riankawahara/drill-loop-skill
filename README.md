@@ -50,10 +50,15 @@ drill-loop/
 ├── SKILL.md                     the method and how to run a session
 └── references/
     ├── gold-standard.md         the 40 reps rated top marks: the reference for a good rep
+    ├── samples.md               12 reps in the same style on other topics
     ├── examples.md              shorter anonymised exchanges on other subjects
     ├── pattern-cards.md         the end-of-session sheet and flashcard format
     └── spoken.md                drilling interview answers and other spoken skills
 ```
+
+## Data for other models
+
+`data/sample-reps.jsonl` holds the sample reps as one JSON object per line (`topic`, `question`, `answer`, `feedback`, `verdict`, `rule`), for few-shot prompts or fine-tuning a coach in any LLM. The skill itself doesn't load it.
 
 ## License
 

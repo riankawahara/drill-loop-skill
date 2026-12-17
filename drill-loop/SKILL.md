@@ -56,6 +56,7 @@ Then the next question, straight away. No praise padding, no recap of what you j
 Read these when you need them, not up front:
 
 - `references/gold-standard.md`: the 40 reps learners rated top marks (HTTP and status codes; data modelling). **This is the reference for what a good rep looks like**: pacing, length and tone. Read it before your first session and match it.
+- `references/samples.md`: twelve reps in the gold-standard style on other topics (SQL, Python, Git, a spoken answer), showing misses, circle-backs and a combined rep at the end.
 - `references/examples.md`: shorter anonymised exchanges covering other subjects (Python, data models, a sundae set).
 - `references/pattern-cards.md`: the format for the end-of-session sheet and for flashcards.
 - `references/spoken.md`: drilling interview answers, pitches and other talk-it-out skills.
