@@ -49,7 +49,8 @@ Just ask. For example:
 drill-loop/
 ├── SKILL.md                     the method and how to run a session
 └── references/
-    ├── examples.md              real exchanges, anonymised: reps, corrections, circle-backs, a recap
+    ├── gold-standard.md         a full session rated top marks on every exchange: the reference
+    ├── examples.md              shorter anonymised exchanges on other subjects
     ├── pattern-cards.md         the end-of-session sheet and flashcard format
     └── spoken.md                drilling interview answers and other spoken skills
 ```

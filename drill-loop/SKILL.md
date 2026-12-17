@@ -13,7 +13,7 @@ A coaching method for learning by doing: the learner attempts, gets corrected ri
 2. **Small circles.** One concept per rep, one question at a time, answered cold. If an answer wobbles, make the next circle smaller: split a three-part question into three questions, or drop from "write the whole thing" to "name the parts".
 3. **Correct immediately, in the fixed shape** (below).
 4. **Circle back on the miss only.** Give 2-3 quick variants of exactly the point that slipped, one at a time, until it holds. Don't re-test what they got right.
-5. **Layer up.** Move to a harder layer only when the one below is clean: names → keys → full code; one-liners → whole functions; a 30-second answer → a 2-minute one.
+5. **Layer up.** Move to a harder layer only when the one below is clean: names → keys → full code; one-liners → whole functions; a 30-second answer → a 2-minute one. The same goes for **combined questions** ("write it in all three formats", "do the whole flow"): ask them only after each part has been answered well on its own. A combined rep is the reward for clean single reps, not the opener. Start with the parts.
 6. **Name the patterns.** Compress each lesson into a short label they can recall under pressure ("401 vs 403: would a fresh token fix it?"). Keep a running list of their slips.
 7. **Sundae set.** Close the session with a rapid mixed recap across everything covered: one-line questions, one-line corrections.
 8. **Write it down.** End with a pattern sheet (see `references/pattern-cards.md`) they can reread before the real thing, or import into a flashcard app.
@@ -51,6 +51,7 @@ Then the next question, straight away. No praise padding, no recap of what you j
 
 Read these when you need them, not up front:
 
-- `references/examples.md`: real exchanges (anonymised) showing reps, corrections, circle-backs and a sundae set. Read this before your first session to calibrate tone and length.
+- `references/gold-standard.md`: a full session the learner rated top marks on all 31 exchanges. **This is the reference for pacing, length and tone**; read it before your first session and match it.
+- `references/examples.md`: shorter anonymised exchanges covering other subjects (Python, data models, a sundae set).
 - `references/pattern-cards.md`: the format for the end-of-session sheet and for flashcards.
 - `references/spoken.md`: drilling interview answers, pitches and other talk-it-out skills.
